@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Monitoring Mitra Lebaran</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:10px;
+}
+
+h2{
+text-align:center;
+}
+
+.card{
+padding:10px;
+margin:5px;        
+border-radius:8px;
+color:white;
+}
+
+.A{background:#f1c40f}
+.B{background:#e67e22}
+.C{background:#2ecc71}
+.D{background:#e74c3c}
+
+table{
+border-collapse:collapse;
+width:100%;
+margin-top:10px;
+}
+
+td,th{
+border:1px solid #ccc;
+padding:8px;
+font-size:14px;
+}
+
+input{
+width:100%;
+padding:8px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Monitoring Mitra Lebaran</h2>
+
+<input type="text" id="search" placeholder="Cari nama mitra">
+
+<table id="tabel"></table>
+
+<script>
+
+let sheet="https://docs.google.com/spreadsheets/d/1ZrGYOXORlBkYfY9b3FN0e8l13tXbopRbIcJlO-4QVvA/export?format=csv&gid=500141414"
+
+fetch(sheet)
+.then(res=>res.text())
+.then(data=>{
+
+let rows=data.split("\n")
+let html=""
+
+rows.forEach((row,i)=>{
+
+let cols=row.split(",")
+
+html+="<tr>"
+
+cols.forEach((col,index)=>{
+
+if(index==5){
+html+=<td class="${col}">${col}</td>
+}
+else{
+html+=<td>${col}</td>
+}
+
+})
+
+html+="</tr>"
+
+})
+
+document.getElementById("tabel").innerHTML=html
+
+})
+
+</script>
+
+</body>
+</html>
